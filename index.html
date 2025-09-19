@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>열평형 가상 실험 (그래프 포함)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="container">
+            <h1>🔬 열평형 가상 실험</h1>
+            <p>질량과 온도에 따른 열평형 과정을 입자와 그래프로 관찰해보세요.</p>
+            <div class="simulation-area">
+                <div class="block-container">
+                    <canvas id="canvasA" width="120" height="120"></canvas>
+                    <canvas id="canvasB" width="120" height="120"></canvas>
+                    <div id="blockA" class="block">
+                        <span id="tempA" class="temperature">100°C</span>
+                    </div>
+                    <div id="blockB" class="block">
+                        <span id="tempB" class="temperature">0°C</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-panel">
+                    <h3>물체 A</h3>
+                    <div class="control-group">
+                        <label for="initialTempA">온도 (°C)</label>
+                        <input type="range" id="initialTempA" min="0" max="100" value="100">
+                        <span id="initialTempALabel">100</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="massA">질량 (kg)</label>
+                        <input type="range" id="massA" min="1" max="10" value="5">
+                        <span id="massALabel">5</span>
+                    </div>
+                </div>
+
+                <div class="control-panel">
+                    <h3>물체 B</h3>
+                    <div class="control-group">
+                        <label for="initialTempB">온도 (°C)</label>
+                        <input type="range" id="initialTempB" min="0" max="100" value="0">
+                        <span id="initialTempBLabel">0</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="massB">질량 (kg)</label>
+                        <input type="range" id="massB" min="1" max="10" value="5">
+                        <span id="massBLabel">5</span>
+                    </div>
+                </div>
+
+                <div class="control-common">
+                    <div class="control-group">
+                        <label for="conductivity">열전도율</label>
+                        <input type="range" id="conductivity" min="0.01" max="0.2" step="0.01" value="0.05">
+                        <span id="conductivityLabel">0.05</span>
+                    </div>
+                </div>
+                
+            </div>
+
+            <div class="buttons">
+                <button id="startButton">시작</button>
+                <button id="stopButton">정지</button> <button id="resetButton">초기화</button>
+            </div>
+        </div>
+
+            <div class="graph-container">
+                    <h2>시간-온도 그래프</h2>
+                    <canvas id="tempGraph" width="600" height="400"></canvas>
+                    <img id="copyright" src="copyright.png" alt="저작권">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
